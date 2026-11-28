@@ -33,7 +33,7 @@ manifest <- list(
     r = as.character(getRversion()),
     deSolve = as.character(utils::packageVersion("deSolve")),
     libsbml = system2("python3", c("-c", shQuote("import libsbml; print(libsbml.getLibSBMLDottedVersion())")), stdout = TRUE),
-    solver = "deSolve/lsoda", rtol = 1e-10, atol = 1e-12,
+    solver = "react4/deSolve/LSODA", rtol = 1e-10, atol = 1e-12,
     absolute = absolute, relative = relative,
     preferred_level = preferred_level, preflight = preflight
 )

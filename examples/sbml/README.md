@@ -41,9 +41,12 @@ abs(referência - resultado) <= absoluto + relativo * abs(referência)
 
 Os limites da rodada são `1e-6` absoluto e `1e-4` relativo, conforme proposta
 do grupo. A coluna `passed_suite_tolerances` também registra a comparação
-com os limites originais de cada caso.
+com os limites originais de cada caso. `mse` é a média dos quadrados das
+diferenças nos pares finitos, somando os instantes e as variáveis pedidas.
+O campo fica vazio se nenhum par finito pôde ser comparado. A aprovação
+continua baseada na tolerância por ponto.
 
-Regras, eventos, initialAssignment, definições de função e pacotes ainda
+Regras, eventos, definições de função e pacotes ainda
 ausentes no importador são marcados como `nao suportado` antes da simulação.
 Essa lista deve ser revista após as correções de B/C. A opção
 `--no-preflight` desativa o filtro para investigar um caso.
@@ -56,7 +59,7 @@ Novas execuções escrevem em `results/sbml/`:
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `cases.csv` | Caso, nível/versão, validação, erro, status, tags e mensagem |
+| `cases.csv` | Caso, nível/versão, validação, erros máximos, MSE, status, tags e mensagem |
 | `status.csv` | Contagem por resultado |
 | `component_tags.csv`, `test_tags.csv` | Contagens por tags da suíte |
 | `causes.csv` | Triagem das falhas por tags e mensagens |
