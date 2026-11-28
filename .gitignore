@@ -15,7 +15,14 @@ matlab/data
 .venv
 .vscode
 .Rbuildignore
+
+# Resultados gerados e SBML Test Suite baixada
+results/
+test-suite/
+external/
 external/sbml-test-suite/
 results/sbml*/
 !reports/sbml-baseline/*.csv
+!reports/papel-b/*.csv
 !reports/sbml-cp3/**/*.csv
+!reports/sbml-final/**/*.csv
