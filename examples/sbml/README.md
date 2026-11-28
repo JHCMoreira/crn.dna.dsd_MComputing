@@ -55,6 +55,7 @@ Essa lista deve ser revista após as correções de B/C. A opção
 
 A rodada inicial está em [reports/sbml-baseline](../../reports/sbml-baseline/RESUMO.md).
 A comparação do CP3 está em [reports/sbml-cp3](../../reports/sbml-cp3/RESUMO.md).
+A rodada da revisão candidata está em [reports/sbml-final](../../reports/sbml-final/RESUMO.md).
 Novas execuções escrevem em `results/sbml/`:
 
 | Arquivo | Conteúdo |
@@ -73,10 +74,17 @@ tabelas sem repetir a simulação:
 Rscript scripts/summarize_sbml_baseline.R results/sbml
 ```
 
-`--output-dir=CAMINHO` permite guardar uma rodada nova em outra pasta.
-Isso permite comparar a base com os próximos merges sem sobrescrever os
-resultados anteriores. Em Windows/OneDrive, a leitura da suíte pode ser lenta;
-uma cópia no disco Linux do container evita esse custo.
+Para guardar uma rodada a cada merge, use o hash do commit na pasta de saída.
+Exemplo no PowerShell, em um ambiente com R e libSBML:
+
+```powershell
+$rev = git rev-parse --short HEAD
+Rscript scripts/run_sbml_baseline.R "--output-dir=results/sbml-$rev"
+```
+
+O `manifest.json` guarda o hash completo e os parâmetros usados. Em
+Windows/OneDrive, uma cópia da suíte no disco Linux do container agiliza
+a leitura dos arquivos.
 
 Para comparar duas rodadas feitas nas mesmas condições, passe os diretórios
 que contêm `manifest.json` e `cases.csv`. O script compara por ID e exporta
