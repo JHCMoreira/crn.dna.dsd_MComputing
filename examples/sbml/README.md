@@ -41,9 +41,12 @@ abs(referência - resultado) <= absoluto + relativo * abs(referência)
 
 Os limites da rodada são `1e-6` absoluto e `1e-4` relativo, conforme proposta
 do grupo. A coluna `passed_suite_tolerances` também registra a comparação
-com os limites originais de cada caso.
+com os limites originais de cada caso. `mse` é a média dos quadrados das
+diferenças nos pares finitos, somando os instantes e as variáveis pedidas.
+O campo fica vazio se nenhum par finito pôde ser comparado. A aprovação
+continua baseada na tolerância por ponto.
 
-Regras, eventos, initialAssignment, definições de função e pacotes ainda
+Regras, eventos, definições de função e pacotes ainda
 ausentes no importador são marcados como `nao suportado` antes da simulação.
 Essa lista deve ser revista após as correções de B/C. A opção
 `--no-preflight` desativa o filtro para investigar um caso.
@@ -51,11 +54,13 @@ Essa lista deve ser revista após as correções de B/C. A opção
 ## Resultados
 
 A rodada inicial está em [reports/sbml-baseline](../../reports/sbml-baseline/RESUMO.md).
+A comparação do CP3 está em [reports/sbml-cp3](../../reports/sbml-cp3/RESUMO.md).
+A rodada da revisão candidata está em [reports/sbml-final](../../reports/sbml-final/RESUMO.md).
 Novas execuções escrevem em `results/sbml/`:
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `cases.csv` | Caso, nível/versão, validação, erro, status, tags e mensagem |
+| `cases.csv` | Caso, nível/versão, validação, erros máximos, MSE, status, tags e mensagem |
 | `status.csv` | Contagem por resultado |
 | `component_tags.csv`, `test_tags.csv` | Contagens por tags da suíte |
 | `causes.csv` | Triagem das falhas por tags e mensagens |
@@ -69,10 +74,25 @@ tabelas sem repetir a simulação:
 Rscript scripts/summarize_sbml_baseline.R results/sbml
 ```
 
-`--output-dir=CAMINHO` permite guardar uma rodada nova em outra pasta.
-Isso permite comparar a base com os próximos merges sem sobrescrever os
-resultados anteriores. Em Windows/OneDrive, a leitura da suíte pode ser lenta;
-uma cópia no disco Linux do container evita esse custo.
+Para guardar uma rodada a cada merge, use o hash do commit na pasta de saída.
+Exemplo no PowerShell, em um ambiente com R e libSBML:
+
+```powershell
+$rev = git rev-parse --short HEAD
+Rscript scripts/run_sbml_baseline.R "--output-dir=results/sbml-$rev"
+```
+
+O `manifest.json` guarda o hash completo e os parâmetros usados. Em
+Windows/OneDrive, uma cópia da suíte no disco Linux do container agiliza
+a leitura dos arquivos.
+
+Para comparar duas rodadas feitas nas mesmas condições, passe os diretórios
+que contêm `manifest.json` e `cases.csv`. O script compara por ID e exporta
+mudanças de status e matrizes por recurso e variante SBML.
+
+```bash
+Rscript scripts/compare_sbml_runs.R results/sbml-antes results/sbml-depois results/sbml-comparacao
+```
 
 ## Verificação
 
@@ -82,6 +102,12 @@ docker run --rm -v "${PWD}:/workspaces/dnar" dnar-sbml Rscript -e "testthat::tes
 
 Os testes cobrem leitura dos casos, tolerâncias, tempos, conversão de unidades
 e consolidação de resultados com erro ou recurso não suportado.
+
+A imagem também permite testar a instalação e a carga do pacote:
+
+```powershell
+docker run --rm -v "${PWD}:/workspaces/dnar:ro" dnar-sbml R CMD INSTALL .
+```
 
 ## Referências
 

@@ -259,9 +259,16 @@ compare_sbml_results <- function(result, reference, variables = NULL,
             stringsAsFactors = FALSE
         )
     }))
+    finite_differences <- unlist(lapply(variables, function(name) {
+        actual <- result[[name]]
+        expected <- reference[[name]]
+        finite <- is.finite(actual) & is.finite(expected)
+        actual[finite] - expected[finite]
+    }), use.names = FALSE)
     list(
         passed = all(values$failing_points == 0L),
         by_variable = values,
+        mse = if (length(finite_differences)) mean(finite_differences^2) else NA_real_,
         max_absolute_error = max(values$max_absolute_error),
         max_relative_error = max(values$max_relative_error),
         failing_points = sum(values$failing_points),
@@ -563,6 +570,7 @@ sbml_result_row <- function(result) {
         validation_valid = if (is.null(validation)) NA else validation$valid,
         max_absolute_error = if (is.null(comparison)) NA_real_ else comparison$max_absolute_error,
         max_relative_error = if (is.null(comparison)) NA_real_ else comparison$max_relative_error,
+        mse = if (is.null(suite_comparison)) NA_real_ else suite_comparison$mse,
         failing_points = if (is.null(comparison)) NA_integer_ else comparison$failing_points,
         used_absolute_tolerance = if (is.null(comparison)) NA_real_ else comparison$absolute_tolerance,
         used_relative_tolerance = if (is.null(comparison)) NA_real_ else comparison$relative_tolerance,

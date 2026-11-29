@@ -51,6 +51,16 @@ test_that("non-finite reference values are compared explicitly", {
     wrong <- data.frame(time = 0:2, S1 = c(0, Inf, Inf))
     expect_true(compare_sbml_results(same, reference, "S1")$passed)
     expect_equal(compare_sbml_results(wrong, reference, "S1")$failing_points, 2L)
+    expect_equal(compare_sbml_results(same, reference, "S1")$mse, NA_real_)
+})
+
+test_that("MSE uses the finite pairs across times and requested variables", {
+    reference <- data.frame(time = 0:2, S1 = c(1, 1, NaN), S2 = c(1, 3, 2))
+    result <- data.frame(time = 0:2, S1 = c(1, 3, NaN), S2 = c(3, 2, 2), extra = 100)
+    comparison <- compare_sbml_results(result, reference)
+    expect_equal(comparison$mse, 9 / 5)
+    expect_equal(comparison$failing_points, 3L)
+    expect_false(comparison$passed)
 })
 
 test_that("nested cases are discovered and the preferred SBML variant is selected", {

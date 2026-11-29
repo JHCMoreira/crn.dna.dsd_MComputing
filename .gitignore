@@ -24,3 +24,5 @@ external/sbml-test-suite/
 results/sbml*/
 !reports/sbml-baseline/*.csv
 !reports/papel-b/*.csv
+!reports/sbml-cp3/**/*.csv
+!reports/sbml-final/**/*.csv
