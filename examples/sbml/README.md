@@ -32,7 +32,7 @@ Cada caso usa uma variante SBML, preferindo L3V2. Quando ela não existe,
 do arquivo `settings.txt`; quantidade e concentração são ajustadas usando
 o tamanho do compartimento fixo.
 
-A simulação usa `react()` com deSolve/LSODA, `rtol=1e-10` e `atol=1e-12`.
+A simulação usa `react4()` com deSolve/LSODA, `rtol=1e-10` e `atol=1e-12`.
 A comparação segue o critério por ponto:
 
 ```text
@@ -55,7 +55,7 @@ Essa lista deve ser revista após as correções de B/C. A opção
 
 A rodada inicial está em [reports/sbml-baseline](../../reports/sbml-baseline/RESUMO.md).
 A comparação do CP3 está em [reports/sbml-cp3](../../reports/sbml-cp3/RESUMO.md).
-A rodada da revisão candidata está em [reports/sbml-final](../../reports/sbml-final/RESUMO.md).
+A rodada final pós-merge está em [reports/sbml-final](../../reports/sbml-final/RESUMO.md).
 Novas execuções escrevem em `results/sbml/`:
 
 | Arquivo | Conteúdo |
