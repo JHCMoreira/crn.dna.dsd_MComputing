@@ -26,3 +26,5 @@ results/sbml*/
 !reports/papel-b/*.csv
 !reports/sbml-cp3/**/*.csv
 !reports/sbml-final/**/*.csv
+!reports/sbml-dna/*.csv
+reports/sbml-dna/*.rds
