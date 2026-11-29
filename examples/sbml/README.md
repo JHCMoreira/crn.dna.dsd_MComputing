@@ -74,7 +74,9 @@ tabelas sem repetir a simulação:
 Rscript scripts/summarize_sbml_baseline.R results/sbml
 ```
 
-Para guardar uma rodada a cada merge, use o hash do commit na pasta de saída.
+O GitHub Actions roda a suíte a cada atualização do `master`. Cada execução guarda os CSVs, o manifesto e a sessão do R no artefato `sbml-<hash>`.
+
+Para guardar também uma rodada local, use o hash do commit na pasta de saída.
 Exemplo no PowerShell, em um ambiente com R e libSBML:
 
 ```powershell
