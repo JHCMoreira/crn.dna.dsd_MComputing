@@ -1,0 +1,47 @@
+name: Validação SBML
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SBML_OUTPUT: results/sbml-${{ github.sha }}
+
+jobs:
+  suite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Preparar o ambiente SBML
+        run: docker build --tag dnar-sbml --file .devcontainer/Dockerfile.sbml .
+
+      - name: Baixar a SBML Test Suite
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:/workspaces/dnar" \
+            dnar-sbml Rscript scripts/download_sbml_test_suite.R
+
+      - name: Executar os casos semânticos
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:/workspaces/dnar" \
+            dnar-sbml Rscript scripts/run_sbml_baseline.R "--output-dir=$SBML_OUTPUT"
+
+      - name: Arquivar as tabelas por commit
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: sbml-${{ github.sha }}
+          path: |
+            ${{ env.SBML_OUTPUT }}/*.csv
+            ${{ env.SBML_OUTPUT }}/manifest.json
+            ${{ env.SBML_OUTPUT }}/sessionInfo.txt
+          if-no-files-found: error
