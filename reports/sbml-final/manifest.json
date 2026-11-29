@@ -1,9 +1,9 @@
 {
-  "git_head": "4f17c942fd5a6682fa2aa63fb69b246fa139d35c",
-  "git_tree": "3a7eed91e085b7cd985a40518b4aa1650cbfe50c",
-  "integrated_parents": ["b6bb7d75afc7254ad605f93fe47564a1e2840de9", "1c517e9ee0929a924311ebac826a4aaa357b295c"],
+  "git_head": "3acf3bcfb1e3c8a4387d216aa291d2252e70e287",
+  "git_tree": "ec3edfb1ca14df50288ba6105c5cddfbf14e5d50",
+  "integrated_parents": ["dd866f65ebf57a6273b9d83d4b439bc0aeb7ba59", "fce752673978ce63d3c004dd556b231c74375b80"],
   "worktree_dirty": false,
-  "started_utc": "2026-11-28 17:14:31 UTC",
+  "started_utc": "2026-11-29 17:21:26 UTC",
   "suite_commit": "cf38585fac5de8e0e90112febb62851ee2181816",
   "r": "4.4.1",
   "deSolve": "1.40",
